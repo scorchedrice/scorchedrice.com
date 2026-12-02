@@ -10,7 +10,7 @@ const source = fs.readFileSync(
 
 test("site footer exposes core content links", () => {
   assert.match(source, /to="\/search"/);
-  assert.match(source, /to="\/map"/);
+  assert.doesNotMatch(source, /to="\/map"/);
   assert.match(source, /to="\/resume"/);
   assert.match(source, /Content/);
   assert.match(source, /Contact/);

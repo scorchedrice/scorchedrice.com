@@ -1,6 +1,7 @@
 import * as path from "path"
 import {GatsbyNode} from "gatsby";
 import {AllPostsQueryResult} from "@/shared/types/graphqlTypes";
+import { categories, categoryPageUrl } from "./src/shared/const/categoryUrl";
 import fs from "fs-extra";
 
 export const onCreateWebpackConfig: GatsbyNode["onCreateWebpackConfig"] = ({ actions }) => {
@@ -47,34 +48,13 @@ export const createPages : GatsbyNode["createPages"] = async ({ graphql, actions
   if (!results.data) throw new Error("GraphQL error!");
   const posts = results.data.allMdx.nodes;
   const postsPerPage = 5;
-  const categoryMap: Record<string, typeof posts> = {};
-  const targetCategories = ["전체", "개발", "프로젝트", "일상"];
-  const categoryUrl = {
-    "개발": "develop",
-    "프로젝트": "project",
-    "일상": "daily",
-  }
-
-  for (const category of targetCategories) {
-    categoryMap[category] = posts.filter(
-      (post) => (category === "전체" || post.frontmatter.category === category)
-    );
-  }
-
-  for (const [category, postList] of Object.entries(categoryMap)) {
+  for (const category of categories) {
+    const postList = category === "전체" ? posts : posts.filter(post => post.frontmatter.category === category);
     const totalPages = Math.ceil(postList.length / postsPerPage);
 
     for (let i = 0; i < totalPages; i++) {
-      const isFirstPage = i === 0;
-      const isAll = category === "전체";
-      const pathStr = isAll
-        ? isFirstPage
-          ? "/"
-          : `/page/${i + 1}`
-        : `/category/${categoryUrl[category as keyof typeof categoryUrl]}/page/${i + 1}`;
-
       createPage({
-        path: pathStr,
+        path: categoryPageUrl(category, i + 1),
         component: blogTemplate,
         context: {
           category,

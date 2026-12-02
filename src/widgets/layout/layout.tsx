@@ -1,7 +1,7 @@
 import * as React from 'react';
 import {Link} from "gatsby";
 import ThemeToggle from "@/widgets/theme/ThemeToggle";
-import {FileText, Github, Home, Mail, Network, Search} from "lucide-react";
+import {FileText, Github, Home, Mail, Search} from "lucide-react";
 import {ReactNode} from "react";
 
 export default function Layout({ children } : { children : ReactNode }) {
@@ -17,12 +17,6 @@ export default function Layout({ children } : { children : ReactNode }) {
             aria-label="Search Post"
           >
             <Search className="m-4"/>
-          </Link>
-          <Link
-            to="/map"
-            aria-label="Open Portfolio Map"
-          >
-            <Network className="m-4"/>
           </Link>
           <ThemeToggle/>
         </div>
@@ -55,10 +49,6 @@ export default function Layout({ children } : { children : ReactNode }) {
               <Link to="/search" className="inline-flex items-center gap-2 hover:text-foreground hover:underline underline-offset-4">
                 <Search className="size-[14px]"/>
                 Search
-              </Link>
-              <Link to="/map" className="inline-flex items-center gap-2 hover:text-foreground hover:underline underline-offset-4">
-                <Network className="size-[14px]"/>
-                Map
               </Link>
               <Link to="/resume" className="inline-flex items-center gap-2 hover:text-foreground hover:underline underline-offset-4">
                 <FileText className="size-[14px]"/>

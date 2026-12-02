@@ -10,8 +10,10 @@ import TagButton from "@/widgets/home/TagButton";
 import {BlogMainType} from "@/shared/types/graphqlTypes";
 import MainLayout from "@/widgets/layout/mainLayout";
 
+import {categories, type CategoryType} from "@/shared/const/categoryUrl";
+
 type BlogPageContext = {
-  category: string;
+  category: CategoryType;
   currentPage: number;
   totalPages: number;
 }
@@ -25,11 +27,10 @@ const BlogPageTemplate: React.FC<PageProps<any, BlogPageContext>> = ({data, page
     <MainLayout>
       <main className="w-full flex max-w-[1200px] min-h-[100dvh] mx-auto">
         <section id="post_list" className="w-full md:w-2/3 p-4">
-          <div className="w-full flex" id="categories">
-            <CategoryButton categoryName="전체"/>
-            <CategoryButton categoryName="개발"/>
-            <CategoryButton categoryName="프로젝트"/>
-            <CategoryButton categoryName="일상"/>
+          <div className="w-full flex flex-wrap" id="categories">
+            {categories.map(category => (
+              <CategoryButton key={category} categoryName={category} active={category === pageContext.category}/>
+            ))}
           </div>
           <Separator/>
           {/*여기서부터 리스트로 포스트를 표시하는 공간.*/}
