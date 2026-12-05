@@ -4,6 +4,18 @@ import {AllPostsQueryResult} from "@/shared/types/graphqlTypes";
 import { categories, categoryPageUrl } from "./src/shared/const/categoryUrl";
 import fs from "fs-extra";
 
+export const createSchemaCustomization: GatsbyNode["createSchemaCustomization"] = ({ actions }) => {
+  actions.createTypes(`
+    type Mdx implements Node {
+      frontmatter: MdxFrontmatter
+    }
+
+    type MdxFrontmatter {
+      hero_image_alt: String
+    }
+  `);
+};
+
 export const onCreateWebpackConfig: GatsbyNode["onCreateWebpackConfig"] = ({ actions }) => {
   actions.setWebpackConfig({
     resolve: {

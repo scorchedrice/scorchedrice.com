@@ -18,23 +18,25 @@ const BlogPost = ({ data, children } : { data : BlogPostType, children : ReactNo
   const category = frontmatter.category;
   return (
     <Layout>
-      <main className="flex flex-col max-w-[800px] mx-auto p-4 min-h-[100dvh]">
-        <span className="text-[12px] text-gray-500 md:text-[20px]">📂 {category}</span>
-        <div className="w-full flex flex-col md:flex-row justify-center items-center md:items-start mdx-content">
-          {image && <GatsbyImage
-            image={image}
-            alt={image_alt}
-            className="size-[100px] m-6 shrink-0"
-          />}
-          <div className="my-2 flex flex-col items-end">
-            <h1 className="font-bold">{title}</h1>
-            <div>
-              <span className="font-light mr-2">{tags.join(', ')},</span>
-              <span className="font-light text-gray-500">{date}</span>
+      <main className="mx-auto min-h-[100dvh] max-w-[800px] px-4 pb-4 pt-8 sm:px-8">
+        <header className="mb-6 flex items-center gap-4 sm:mb-8 sm:gap-6">
+          <div className="min-w-0 flex-1 space-y-2">
+            <p className="text-sm text-muted-foreground">📂 {category}</p>
+            <h1 className="break-words text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 break-words text-sm text-muted-foreground">
+              {tags.length > 0 && <span className="min-w-0">{tags.join(', ')}</span>}
+              <time dateTime={date}>{date}</time>
             </div>
           </div>
-        </div>
-        <section className="mdx-content w-full mx-auto">
+          {image && (
+            <GatsbyImage
+              image={image}
+              alt={image_alt}
+              className="size-16 shrink-0 rounded-lg sm:size-24"
+            />
+          )}
+        </header>
+        <section className="mdx-content max-w-none p-0">
           {children}
         </section>
       </main>
